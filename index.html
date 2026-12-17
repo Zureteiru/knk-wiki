@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="color-scheme" content="light dark" />
+  <title>空の境界 Wiki</title>
+  <script>
+    (function () {
+      var dark = false;
+      try {
+        var saved = window.localStorage.getItem("knk_theme_v2");
+        if (saved === "dark" || saved === "light") {
+          dark = saved === "dark";
+        } else if (window.matchMedia) {
+          dark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+        }
+      } catch (_) {
+        if (window.matchMedia) {
+          dark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+        }
+      }
+      document.documentElement.setAttribute("data-theme", dark ? "dark" : "light");
+    })();
+  </script>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="page">
+    <header class="topbar">
+      <a href="#/" class="brand">
+        <span class="brand-jp" lang="ja">空の境界</span>
+        <span class="brand-sub">Wiki</span>
+      </a>
+
+      <nav class="nav" id="nav-links" aria-label="Wiki navigation">
+        <a href="#/" class="nav-link" data-route="home">Main Page</a>
+        <a href="#/all" class="nav-link" data-route="all">All Articles</a>
+        <a href="#/chronology" class="nav-link" data-route="chronology">Chapters</a>
+        <a href="#/ruby" class="nav-link" data-route="ruby">Ruby</a>
+        <a href="#/editions" class="nav-link" data-route="editions">Editions</a>
+        <a href="#/reading" class="nav-link" data-route="reading">Reading</a>
+      </nav>
+
+      <div class="top-tools">
+        <div class="search-box">
+          <input
+            type="search"
+            id="wiki-search"
+            class="search-input"
+            placeholder="Search wiki  /"
+            autocomplete="off"
+            aria-label="Search wiki"
+            aria-expanded="false"
+            aria-controls="search-suggest"
+          />
+          <div id="search-suggest" class="search-suggest" role="listbox" hidden></div>
+        </div>
+        <button type="button" class="theme-btn" id="theme-btn" aria-label="Toggle color theme" aria-pressed="false">Dark mode</button>
+      </div>
+    </header>
+
+    <main id="content" class="wiki-main" tabindex="-1"></main>
+
+    <footer class="foot" id="corpus-meta"></footer>
+  </div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
