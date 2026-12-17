@@ -12,13 +12,13 @@
 
 [data-theme="dark"] {
   color-scheme: dark;
-  --bg: #0e0e0e;
-  --ink: #e8e6e3;
-  --muted: #9b9892;
-  --faint: #67645f;
-  --rule: #262523;
-  --sel-bg: #e8e6e3;
-  --sel-ink: #0e0e0e;
+  --bg: #000000;
+  --ink: #ececec;
+  --muted: #9a9a9a;
+  --faint: #666666;
+  --rule: #222222;
+  --sel-bg: #ececec;
+  --sel-ink: #000000;
 }
 
 :root {
