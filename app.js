@@ -164,7 +164,6 @@
     state.theme = theme === "dark" ? "dark" : "light";
     document.documentElement.setAttribute("data-theme", state.theme);
     elThemeBtn.textContent = state.theme === "dark" ? "Light mode" : "Dark mode";
-    elThemeBtn.setAttribute("aria-pressed", state.theme === "dark" ? "true" : "false");
     if (persist) {
       try {
         window.localStorage.setItem(STORAGE_THEME_KEY, state.theme);
@@ -848,8 +847,8 @@
     const orderToggle =
       '<div class="filter-bar"><div class="filter-row">' +
         '<span class="filter-label">Order:</span>' +
-        '<button type="button" class="filter-btn' + (state.chronoOrder === "publication" ? " active" : "") + '" data-chrono-order="publication">Publication order</button>' +
-        '<button type="button" class="filter-btn' + (state.chronoOrder === "chronological" ? " active" : "") + '" data-chrono-order="chronological">Chronological order</button>' +
+        '<button type="button" class="filter-btn' + (state.chronoOrder === "publication" ? " active" : "") + '" aria-pressed="' + (state.chronoOrder === "publication") + '" data-chrono-order="publication">Publication order</button>' +
+        '<button type="button" class="filter-btn' + (state.chronoOrder === "chronological" ? " active" : "") + '" aria-pressed="' + (state.chronoOrder === "chronological") + '" data-chrono-order="chronological">Chronological order</button>' +
       "</div></div>";
 
     elContent.innerHTML =
@@ -960,13 +959,13 @@
     const pRow = ["all", "Essential", "Core", "Deep-Dive"].map(function (val) {
       const label = val === "all" ? "All" : val;
       const cls = state.readingPriority === val ? "filter-btn active" : "filter-btn";
-      return '<button type="button" class="' + cls + '" data-reading-priority="' + esc(val) + '">' + esc(label) + "</button>";
+      return '<button type="button" class="' + cls + '" aria-pressed="' + (state.readingPriority === val) + '" data-reading-priority="' + esc(val) + '">' + esc(label) + "</button>";
     }).join("");
 
     const mRow = mediaList.map(function (val) {
       const label = val === "all" ? "All" : val;
       const cls = state.readingMedium === val ? "filter-btn active" : "filter-btn";
-      return '<button type="button" class="' + cls + '" data-reading-medium="' + esc(val) + '">' + esc(label) + "</button>";
+      return '<button type="button" class="' + cls + '" aria-pressed="' + (state.readingMedium === val) + '" data-reading-medium="' + esc(val) + '">' + esc(label) + "</button>";
     }).join("");
 
     const rows = filtered.map(function (item) {
